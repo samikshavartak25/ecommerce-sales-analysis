@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Sales & Logistics Analytics Dashboard | Samiksha Vartak</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="top-nav">
+    <div class="nav-brand">
+      <div class="logo-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">E-Commerce Sales & Logistics Analytics Dashboard</h1>
+        <p class="brand-sub">Revenue Trends, Top Categories & Order-to-Delivery Performance • 1,250 Orders Analyzed</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btnDeveloperProfile" class="badge-role-btn" title="Click to view Developer Profile">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        Developer: <strong>Samiksha Prashant Vartak</strong>
+      </button>
+      <button id="btnOpenReport" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        Order-to-Delivery Report
+      </button>
+      <button id="btnExportCSV" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Export Filtered CSV
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    
+    <!-- Filter Slicer Toolbar -->
+    <section class="filter-card">
+      <div class="filter-header">
+        <div class="filter-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span>Interactive Slicers & Filters</span>
+        </div>
+        <button id="btnResetFilters" class="btn-text">Reset All Filters</button>
+      </div>
+
+      <div class="filter-grid">
+        <div class="form-group">
+          <label for="filterCategory">Product Category</label>
+          <select id="filterCategory" class="form-control">
+            <option value="ALL">All Categories</option>
+            <option value="Home & Kitchen">Home & Kitchen (Lead Rev.)</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Sports & Fitness">Sports & Fitness</option>
+            <option value="Fashion & Apparel">Fashion & Apparel</option>
+            <option value="Beauty & Personal Care">Beauty & Personal Care</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filterMonth">Month / Season</label>
+          <select id="filterMonth" class="form-control">
+            <option value="ALL">All Months (FY 2024)</option>
+            <option value="FESTIVE">Festive Peak (Oct-Nov)</option>
+            <option value="2024-01">Jan 2024</option>
+            <option value="2024-02">Feb 2024</option>
+            <option value="2024-03">Mar 2024</option>
+            <option value="2024-04">Apr 2024</option>
+            <option value="2024-05">May 2024</option>
+            <option value="2024-06">Jun 2024</option>
+            <option value="2024-07">Jul 2024</option>
+            <option value="2024-08">Aug 2024</option>
+            <option value="2024-09">Sep 2024</option>
+            <option value="2024-10">Oct 2024 (Festive)</option>
+            <option value="2024-11">Nov 2024 (Diwali)</option>
+            <option value="2024-12">Dec 2024</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filterPayment">Payment Method</label>
+          <select id="filterPayment" class="form-control">
+            <option value="ALL">All Payment Methods</option>
+            <option value="UPI">UPI (Prepaid - 46%)</option>
+            <option value="Credit Card">Credit Card (Prepaid - 24%)</option>
+            <option value="Cash on Delivery">Cash on Delivery (High RTO)</option>
+            <option value="Debit Card">Debit Card</option>
+            <option value="Net Banking">Net Banking</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filterStatus">Order Status</label>
+          <select id="filterStatus" class="form-control">
+            <option value="ALL">All Statuses</option>
+            <option value="Delivered">Delivered (Realized)</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Returned">Returned (RTO)</option>
+          </select>
+        </div>
+
+        <div class="form-group search-group">
+          <label for="filterSearch">Search Orders</label>
+          <input type="text" id="filterSearch" class="form-control" placeholder="Search order ID, customer, product...">
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Metric Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon icon-revenue">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Delivered Revenue</span>
+          <h2 id="kpiDeliveredRev" class="kpi-value">₹30,16,165</h2>
+          <span id="kpiGrossRev" class="kpi-trend text-muted">Gross booked: ₹34.77 Lakh</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon icon-orders">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Total Orders</span>
+          <h2 id="kpiTotalOrders" class="kpi-value">1,250</h2>
+          <span id="kpiUnitsSold" class="kpi-trend text-success">1,819 units sold</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon icon-aov">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+            <polyline points="17 6 23 6 23 12"></polyline>
+          </svg>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Average Order Value (AOV)</span>
+          <h2 id="kpiAOV" class="kpi-value">₹2,782</h2>
+          <span class="kpi-trend">Per completed cart</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon icon-delivery">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Avg Delivery Turnaround</span>
+          <h2 id="kpiAvgDelivery" class="kpi-value">4.36 Days</h2>
+          <span id="kpiOnTimeSLA" class="kpi-trend text-primary">58.4% On-Time SLA</span>
+        </div>
+      </div>
+
+      <div class="kpi-card alert-card">
+        <div class="kpi-icon icon-alert">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">COD Non-Fulfillment Risk</span>
+          <h2 id="kpiCodRisk" class="kpi-value text-danger">33.2%</h2>
+          <span class="kpi-trend text-danger">16.8% returns + 16.4% cancels</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Analytical Findings Banner -->
+    <div class="insight-banner">
+      <div class="insight-icon">📈</div>
+      <div class="insight-text">
+        <strong>Executive Analytical Findings:</strong>
+        1. <strong>Home & Kitchen</strong> and <strong>Electronics</strong> drive <strong>63.1% of total revenue</strong>.
+        2. <strong>Festive Surge:</strong> October (+173.6% MoM) and November contributed <strong>₹9.67 Lakh (32.1% of annual revenue)</strong>.
+        3. <strong>Logistics Bottleneck:</strong> Cash on Delivery (COD) orders suffer an alarming <strong>33.2% failure rate</strong> (vs &lt;8% for prepaid UPI), and festive order surges stretch average delivery from 3.9 to 5.2 days.
+      </div>
+    </div>
+
+    <!-- Charts Grid -->
+    <section class="charts-grid">
+      <!-- Chart 1: Monthly Revenue & Order Volume Trend -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Monthly Revenue & Order Volume Trends</h3>
+            <p class="chart-desc">Net delivered revenue (₹) and order count with festive spike in Oct-Nov</p>
+          </div>
+          <span class="tag-info">Seasonality Trend</span>
+        </div>
+        <div class="chart-body">
+          <canvas id="chartMonthlyRevenue"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: Category Performance Breakdown -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Category Revenue & Units Sold</h3>
+            <p class="chart-desc">Revenue distribution across the 5 core merchandise lines</p>
+          </div>
+          <span class="tag-success">Top Performers</span>
+        </div>
+        <div class="chart-body">
+          <canvas id="chartCategories"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 3: Order-to-Delivery Turnaround Lead Time -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Order-to-Delivery Turnaround Distribution</h3>
+            <p class="chart-desc">Transit days from purchase to doorstep across couriers (4-day SLA target)</p>
+          </div>
+          <span class="tag-alert">Logistics Performance</span>
+        </div>
+        <div class="chart-body">
+          <canvas id="chartDeliveryLeadTime"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 4: Payment Methods & Failure Rates -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Payment Methods & Return/Cancellation Risk</h3>
+            <p class="chart-desc">Comparison between Prepaid (UPI/Card) vs Cash on Delivery (COD)</p>
+          </div>
+        </div>
+        <div class="chart-body">
+          <canvas id="chartPaymentRisk"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orders Master Table & Drill-Down -->
+    <section class="table-section">
+      <div class="table-header">
+        <div>
+          <h3 class="table-title">Order-Level Master Transaction Records</h3>
+          <p class="table-desc">Drill down into order amounts, discounts, logistics lead time, and delivery statuses</p>
+        </div>
+        <div class="table-quick-filters">
+          <button class="quick-filter-btn active" data-filter="all">All Orders (<span id="countAll">1250</span>)</button>
+          <button class="quick-filter-btn" data-filter="delivered">Delivered (<span id="countDelivered">1084</span>)</button>
+          <button class="quick-filter-btn" data-filter="delayed">Delayed Delivery (<span id="countDelayed">451</span>)</button>
+          <button class="quick-filter-btn" data-filter="cod">COD Orders (<span id="countCod">208</span>)</button>
+          <button class="quick-filter-btn" data-filter="issues">Returns & Cancels (<span id="countIssues">166</span>)</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table" id="ordersTable">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>State</th>
+              <th>Category</th>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Unit Price</th>
+              <th>Discount</th>
+              <th>Net Revenue</th>
+              <th>Payment</th>
+              <th>Courier</th>
+              <th>Delivery Days</th>
+              <th>Status</th>
+              <th>Punctuality</th>
+              <th>Rating</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Populated via app.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <span id="tablePaginationInfo">Showing 1 to 25 of 1250 orders</span>
+        <div class="pagination-controls">
+          <button id="btnPrevPage" class="btn-page" disabled>Previous</button>
+          <span id="currentPageIndicator">Page 1 of 50</span>
+          <button id="btnNextPage" class="btn-page">Next</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Developer Profile Modal -->
+  <div id="devProfileModal" class="modal-backdrop">
+    <div class="modal-card dev-modal-card">
+      <div class="modal-header">
+        <div class="dev-header-info">
+          <div class="dev-avatar">SV</div>
+          <div>
+            <h2 class="modal-title">Samiksha Prashant Vartak</h2>
+            <p class="modal-sub">B.Tech in Computer Science and Business Systems • Palghar, Maharashtra</p>
+          </div>
+        </div>
+        <button id="btnCloseDevProfile" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="dev-meta-grid">
+          <div class="dev-meta-cell">
+            <span class="cell-label">📧 Email:</span>
+            <a href="mailto:Vartaksamiksha376@gmail.com" class="cell-link">Vartaksamiksha376@gmail.com</a>
+          </div>
+          <div class="dev-meta-cell">
+            <span class="cell-label">📱 Phone:</span>
+            <span class="cell-val">+91 7721926993</span>
+          </div>
+          <div class="dev-meta-cell">
+            <span class="cell-label">🎓 Education:</span>
+            <span class="cell-val">B.Tech (CSBS) | CGPA: 7.86 (Exp. 2028)</span>
+          </div>
+          <div class="dev-meta-cell">
+            <span class="cell-label">💼 LinkedIn:</span>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="cell-link">LinkedIn Profile ↗</a>
+          </div>
+        </div>
+
+        <h4 class="dev-sec-title">Core Technical Skills</h4>
+        <div class="skills-pill-box">
+          <span class="skill-pill">Python (Pandas, NumPy)</span>
+          <span class="skill-pill">SQL (Aggregations, Window Functions)</span>
+          <span class="skill-pill">MS Excel (VLOOKUP, Pivot Tables)</span>
+          <span class="skill-pill">Supply Chain & Sales Analytics</span>
+          <span class="skill-pill">Data Modeling</span>
+          <span class="skill-pill">Interactive Dashboards</span>
+        </div>
+
+        <h4 class="dev-sec-title">About this Project</h4>
+        <p class="dev-about-text">
+          Analyzed 1,250 order-level e-commerce transactions across FY 2024 using Python (Pandas) and SQL. Investigated monthly revenue trends, top-performing product categories (Home & Kitchen generating 38.3% of revenue), seasonal festive spikes in October-November, and identified an acute 33.2% non-fulfillment bottleneck among Cash on Delivery (COD) orders to recommend supply chain and checkout optimizations.
+        </p>
+
+        <div class="dev-modal-actions">
+          <a href="mailto:Vartaksamiksha376@gmail.com" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            Contact via Email
+          </a>
+          <button id="btnCloseDevProfile2" class="btn-secondary">Close Window</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order-To-Delivery Insights Modal Report -->
+  <div id="reportModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Order-to-Delivery Performance Report</h2>
+          <p class="modal-sub">Logistics Turnaround, Category Velocity & Commercial Review</p>
+        </div>
+        <div class="modal-actions">
+          <button id="btnPrintReport" class="btn-secondary">Print / Save as PDF</button>
+          <button id="btnCloseReport" class="btn-close">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body printable-area" id="reportContentArea">
+        <div class="report-meta-box">
+          <div class="meta-item">
+            <span class="meta-label">Audit Period:</span>
+            <span class="meta-val">Full Year 2024 (Jan - Dec)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Lead Analyst:</span>
+            <span class="meta-val">Samiksha Prashant Vartak</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Order Volume:</span>
+            <span class="meta-val">1,250 Transactional Orders</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Delivered Revenue:</span>
+            <span class="meta-val text-success">₹30,16,165</span>
+          </div>
+        </div>
+
+        <h3 class="report-sec-heading">1. Executive Overview</h3>
+        <p>This report documents trends in revenue generation, product performance, and fulfillment lead times across 1,250 e-commerce orders. Order-level data was extracted and aggregated using Python (Pandas) and SQL queries to measure Month-over-Month (MoM) revenue trajectory and logistics SLA benchmarks.</p>
+
+        <h3 class="report-sec-heading">2. Category Performance Summary</h3>
+        <table class="report-mini-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Order Count</th>
+              <th>Delivered Revenue</th>
+              <th>Revenue Share %</th>
+              <th>Avg Order Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Home & Kitchen</strong></td>
+              <td>252 Orders</td>
+              <td>₹11,55,355</td>
+              <td><strong>38.31%</strong></td>
+              <td>₹4,584</td>
+            </tr>
+            <tr>
+              <td><strong>Electronics</strong></td>
+              <td>233 Orders</td>
+              <td>₹7,48,577</td>
+              <td><strong>24.82%</strong></td>
+              <td>₹3,212</td>
+            </tr>
+            <tr>
+              <td><strong>Sports & Fitness</strong></td>
+              <td>254 Orders</td>
+              <td>₹4,67,812</td>
+              <td>15.51%</td>
+              <td>₹1,841</td>
+            </tr>
+            <tr>
+              <td><strong>Fashion & Apparel</strong></td>
+              <td>244 Orders</td>
+              <td>₹3,75,735</td>
+              <td>12.46%</td>
+              <td>₹1,540</td>
+            </tr>
+            <tr>
+              <td><strong>Beauty & Personal Care</strong></td>
+              <td>267 Orders</td>
+              <td>₹2,68,686</td>
+              <td>8.91%</td>
+              <td>₹1,006</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="report-sec-heading">3. Order-to-Delivery Process Findings</h3>
+        <ul class="report-list">
+          <li><strong>Average Delivery Lead Time:</strong> Across all couriers, the average duration from order placement to doorstep delivery is <strong>4.36 days</strong>.</li>
+          <li><strong>Festive Season Congestion:</strong> October (+173.6% MoM growth) and November generated 34.3% of total orders. The sudden volume surge extended average delivery timelines from 3.9 days to 5.2 days.</li>
+          <li><strong>COD Return-to-Origin (RTO) Vulnerability:</strong> Cash on Delivery (COD) transactions had an alarming <strong>16.83% return rate and 16.35% cancellation rate</strong> (33.2% non-fulfillment), compared to less than 8% for prepaid UPI and credit cards.</li>
+        </ul>
+
+        <h3 class="report-sec-heading">4. Actionable Recommendations</h3>
+        <ol class="report-list-numbered">
+          <li><strong>Incentivize Prepaid UPI Checkout:</strong> Introduce a 5% instant discount for prepaid orders to reduce high-cost COD returns.</li>
+          <li><strong>Dynamic Festive Delivery Buffers:</strong> Extend promised delivery dates in the customer app during peak Diwali weeks to avert cancellation dissatisfaction.</li>
+          <li><strong>Regional Micro-Warehousing:</strong> Establish forward stock hubs in Mumbai, Delhi, and Bengaluru to achieve sub-48-hour delivery on top SKUs.</li>
+        </ol>
+
+        <div class="report-signature-block">
+          <div>
+            <div class="sig-line"></div>
+            <span><strong>Samiksha Prashant Vartak</strong><br>Lead Analyst & Business Systems Specialist</span>
+          </div>
+          <div>
+            <div class="sig-line"></div>
+            <span><strong>VP of Supply Chain & Logistics</strong><br>E-Commerce Operations Review</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="dashboard-footer">
+    <p>E-Commerce Sales Data Analysis Dashboard • Developed by <strong>Samiksha Prashant Vartak</strong> | Built with Python (Pandas), SQL, Excel & Modern Web Technologies</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
